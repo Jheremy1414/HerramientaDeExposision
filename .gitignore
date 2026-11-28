@@ -1,0 +1,12 @@
+# Documento académico privado (no subir a repo público)
+Informe Auditoria.pdf
+
+# Dependencias y entornos locales
+node_modules/
+.env
+.env.*
+.vercel/
+.netlify/
+*.log
+.DS_Store
+Thumbs.db

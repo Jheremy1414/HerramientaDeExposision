@@ -1,0 +1,9 @@
+{
+  "name": "uatf-ciberdefensa-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App interactiva por QR con Supabase para exposición de Ingeniería Social y Ciberdefensa (UATF)",
+  "scripts": {
+    "start": "node scripts/dev-server.js"
+  }
+}

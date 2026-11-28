@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UATF • Ingeniería Social y Ciberdefensa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/uatf-theme.css" />
+</head>
+<body>
+  <!-- Dock Unificado Info UATF: la pestaña y el panel salen juntos y no bloquean la app -->
+  <aside id="info-dock" class="info-dock" aria-label="Información institucional UATF">
+    <button
+      type="button"
+      id="btn-open-info-drawer"
+      class="info-dock-handle"
+      aria-expanded="false"
+      aria-controls="info-dock-panel"
+    >
+      <svg class="info-dock-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span class="info-dock-handle-text">Info UATF</span>
+    </button>
+
+    <div id="info-dock-panel" class="info-dock-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span class="uatf-pill">DATOS ACADÉMICOS</span>
+        <button type="button" id="btn-close-info-drawer" class="btn btn-outline btn-sm" aria-label="Cerrar panel">✕</button>
+      </div>
+
+      <div class="uatf-identity-hero">
+        <img src="./assets/escudo-uatf.png" alt="Escudo UATF" />
+        <div>
+          <div style="font-size: 0.9rem; font-weight: 800; color: var(--uatf-text); line-height: 1.2;">
+            UNIVERSIDAD AUTÓNOMA "TOMÁS FRÍAS"
+          </div>
+          <div style="font-size: 0.74rem; font-weight: 700; color: var(--uatf-crimson); margin-top: 3px;">
+            FACULTAD DE VICERRECTORADO
+          </div>
+          <div style="font-size: 0.74rem; font-weight: 600; color: var(--uatf-muted);">
+            Carrera de Ingeniería de Sistemas
+          </div>
+        </div>
+      </div>
+
+      <div class="uatf-subcard">
+        <div class="uatf-label-upper" style="margin-bottom: 8px;">Materia y Docente</div>
+        <div class="uatf-person-row">
+          <span class="uatf-avatar-initials">JL</span>
+          <div>
+            <div style="font-weight: 800; font-size: 0.92rem; color: var(--uatf-text);">Jesus Eduard Lopez Quentasi</div>
+            <div style="font-size: 0.78rem; color: var(--uatf-muted); font-weight: 600;">Auditoría de Sistemas • 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="uatf-subcard">
+        <div class="uatf-label-upper" style="margin-bottom: 9px;">Integrantes</div>
+        <div class="uatf-members-grid">
+          <div class="uatf-member-chip"><span class="uatf-member-dot">GV</span><span>Gary Brayam Villca Machaca</span></div>
+          <div class="uatf-member-chip"><span class="uatf-member-dot">JB</span><span>Jheremy Norman Borja Soria</span></div>
+          <div class="uatf-member-chip"><span class="uatf-member-dot">PC</span><span>Pablo Benjamin Caballero Condori</span></div>
+          <div class="uatf-member-chip"><span class="uatf-member-dot">FM</span><span>Franz Diovani Mamani Menacho</span></div>
+          <div class="uatf-member-chip"><span class="uatf-member-dot">MT</span><span>Mishael Manrrique Taboada</span></div>
+          <div class="uatf-member-chip"><span class="uatf-member-dot">BC</span><span>Brayan Coaquira Cruz</span></div>
+        </div>
+      </div>
+
+      <div style="text-align: center; font-size: 0.74rem; color: var(--uatf-subtle); font-weight: 700;">
+        Potosí – Bolivia • 2026
+      </div>
+    </div>
+  </aside>
+
+  <div class="presenter-shell">
+    <!-- Topbar Minimalista -->
+    <header class="uatf-card presenter-topbar">
+      <div class="presenter-brand">
+        <img src="./assets/escudo-uatf.png" alt="Escudo UATF" />
+        <div>
+          <span class="uatf-pill">AUDITORÍA DE SISTEMAS • UATF</span>
+          <h1>INGENIERÍA SOCIAL Y CIBERDEFENSA</h1>
+        </div>
+      </div>
+
+      <div class="presenter-topbar-stats">
+        <span class="uatf-status-pill">
+          <span class="uatf-status-dot"></span>
+          EN VIVO
+        </span>
+        <div class="uatf-crimson-badge" id="badge-device-count">
+          <span class="value" id="header-device-count">0</span>
+          <span class="label">en línea</span>
+        </div>
+        <button type="button" id="btn-fullscreen-app" class="btn btn-outline btn-sm" title="Ampliar toda la aplicación">
+          ⛶ Ampliar
+        </button>
+        <button type="button" id="btn-open-pin" class="btn btn-outline btn-sm">
+          🔒 Controles
+        </button>
+        <button type="button" id="btn-logout-presenter" class="btn btn-ghost-crimson btn-sm hidden">
+          Cerrar sesión
+        </button>
+      </div>
+    </header>
+
+    <div class="presenter-grid">
+      <!-- Columna Izquierda: ÚNICAMENTE QR + Ampliar QR -->
+      <aside class="uatf-card qr-panel">
+        <div class="qr-frame" id="qr-container" aria-label="Código QR de acceso"></div>
+        <button type="button" id="btn-expand-qr" class="btn btn-primary" style="width: 100%;">
+          ⛶ Ampliar QR
+        </button>
+      </aside>
+
+      <!-- Columna Derecha: Escenario Principal -->
+      <main>
+        <div class="stage-header-bar">
+          <nav class="stage-tabs" aria-label="Dinámicas">
+            <button type="button" class="stage-tab-btn active" data-stage="votes">
+              Votación en Vivo
+              <span class="stage-badge-count" id="tab-badge-votes">0</span>
+            </button>
+            <button type="button" class="stage-tab-btn" data-stage="notes">
+              Muro
+              <span class="stage-badge-count" id="tab-badge-notes">0</span>
+            </button>
+          </nav>
+
+          <!-- Secciones Desplegables -->
+          <div class="sections-dropdown-wrap" id="sections-dropdown-wrap">
+            <button type="button" id="btn-toggle-sections" class="sections-trigger-btn" aria-expanded="false">
+              <span id="active-section-label">Sección</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+
+            <div id="sections-popover" class="sections-popover hidden">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="uatf-label-upper">Secciones</span>
+                <div id="sections-admin-controls" class="hidden" style="display: flex; gap: 5px;">
+                  <button type="button" id="btn-move-sec-prev" class="btn btn-outline btn-sm" title="Subir sección">◀</button>
+                  <button type="button" id="btn-move-sec-next" class="btn btn-outline btn-sm" title="Bajar sección">▶</button>
+                  <button type="button" id="btn-rename-section" class="btn btn-outline btn-sm" title="Renombrar">Editar</button>
+                  <button type="button" id="btn-new-section" class="btn btn-ghost-crimson btn-sm">+ Nueva</button>
+                </div>
+              </div>
+              <div id="sections-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Escenario 1: Votación en Vivo Pregunta por Pregunta -->
+        <section id="stage-votes" class="uatf-card section-card anim-pop">
+          <div class="question-toolbar">
+            <div class="question-stepper" id="question-stepper"></div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+              <button type="button" id="btn-prev-q" class="btn btn-outline btn-sm presenter-only" disabled title="Anterior">◀</button>
+              <button type="button" id="btn-next-q" class="btn btn-outline btn-sm presenter-only" disabled title="Siguiente">▶</button>
+              <button type="button" id="btn-order-prev" class="btn btn-outline btn-sm presenter-only hidden" disabled title="Mover antes">↑</button>
+              <button type="button" id="btn-order-next" class="btn btn-outline btn-sm presenter-only hidden" disabled title="Mover después">↓</button>
+              <button type="button" id="btn-edit-q" class="btn btn-outline btn-sm presenter-only" disabled>Editar</button>
+              <button type="button" id="btn-new-q" class="btn btn-ghost-crimson btn-sm presenter-only" disabled>+ Pregunta</button>
+              <button type="button" id="btn-toggle-vote-results" class="btn btn-primary btn-sm presenter-only" disabled>
+                Revelar
+              </button>
+            </div>
+          </div>
+
+          <div id="question-stage-body">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; flex-wrap: wrap;">
+              <span class="uatf-pill" id="presenter-q-category">TEMA</span>
+              <span style="font-size: 0.82rem; font-weight: 800; color: var(--uatf-muted);" id="presenter-live-votes-pill">
+                0 votos
+              </span>
+            </div>
+
+            <h2 id="presenter-q-prompt" style="margin: 0 0 18px; font-size: 1.44rem; line-height: 1.3; letter-spacing: -0.015em; color: var(--uatf-text);">
+              Cargando...
+            </h2>
+
+            <div id="question-showcase" class="question-showcase">
+              <div id="presenter-q-image-wrap" class="question-image-wrap hidden">
+                <img id="presenter-q-image" src="" alt="Imagen de la pregunta" />
+                <span class="image-zoom-hint">Ampliar</span>
+              </div>
+              <div id="presenter-vote-bars"></div>
+            </div>
+
+            <div id="presenter-q-explanation" class="explanation-box hidden"></div>
+          </div>
+        </section>
+
+        <!-- Escenario 2: Muro estilo WhatsApp vertical (uno abajo del otro, usando todo el espacio horizontal) -->
+        <section id="stage-notes" class="uatf-card section-card hidden anim-pop">
+          <div id="notes-empty-state" class="uatf-subcard" style="text-align: center; color: var(--uatf-muted); padding: 28px;">
+            Sin mensajes aún
+          </div>
+          <div id="presenter-notes-grid" class="wa-chat-canvas presenter-wall hidden"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: PIN del Expositor -->
+  <div id="modal-pin" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 390px;">
+      <span class="uatf-pill">EXPOSITOR</span>
+      <h2 style="margin: 10px 0 12px; font-size: 1.22rem;">Ingresar PIN</h2>
+      <form id="pin-form">
+        <input id="pin-input" class="input mono" type="password" inputmode="numeric" placeholder="PIN" required style="margin-bottom: 12px;" />
+        <div id="pin-error-msg" class="hidden" style="color: var(--uatf-crimson); font-size: 0.84rem; font-weight: 700; margin-bottom: 10px;"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-pin">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Desbloquear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: QR Ampliado -->
+  <div id="modal-qr" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 480px; text-align: center;">
+      <div id="qr-modal-container" class="qr-frame" style="max-width: 380px; margin: 0 auto 16px;"></div>
+      <button type="button" class="btn btn-primary" data-close-modal="modal-qr">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modal: Zoom Imagen -->
+  <div id="modal-image-zoom" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 960px; text-align: center;">
+      <img id="zoom-image-el" src="" alt="Vista ampliada" style="max-width: 100%; max-height: 80vh; border-radius: 14px; object-fit: contain;" />
+      <div style="margin-top: 14px;">
+        <button type="button" class="btn btn-primary" data-close-modal="modal-image-zoom">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nota Destacada -->
+  <div id="modal-highlight-note" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 640px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <span class="uatf-pill">MENSAJE DESTACADO</span>
+        <span style="font-size: 0.84rem; color: var(--uatf-muted); font-weight: 700;" id="highlight-note-author"></span>
+      </div>
+      <blockquote id="highlight-note-text" style="margin: 18px 0; font-size: 1.48rem; font-weight: 800; line-height: 1.38; color: var(--uatf-text); border-left: 4px solid var(--uatf-crimson); padding-left: 16px;"></blockquote>
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" id="btn-close-highlight" class="btn btn-primary">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Editar / Crear Pregunta -->
+  <div id="modal-question-editor" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 640px;">
+      <span class="uatf-pill" id="qe-badge">EDITAR PREGUNTA</span>
+      <h2 id="qe-title" style="margin: 10px 0 14px; font-size: 1.22rem;">Configurar Pregunta</h2>
+      <form id="question-editor-form">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label class="uatf-label-upper" for="qe-section" style="display: block; margin-bottom: 5px;">Sección</label>
+            <select id="qe-section" class="select"></select>
+          </div>
+          <div>
+            <label class="uatf-label-upper" for="qe-category" style="display: block; margin-bottom: 5px;">Etiqueta</label>
+            <input id="qe-category" class="input" type="text" required />
+          </div>
+        </div>
+
+        <label class="uatf-label-upper" for="qe-prompt" style="display: block; margin-bottom: 5px;">Pregunta</label>
+        <textarea id="qe-prompt" class="textarea" required style="min-height: 72px; margin-bottom: 12px;"></textarea>
+
+        <span class="uatf-label-upper" style="display: block; margin-bottom: 6px;">Imagen (opcional)</span>
+        <div class="upload-dropzone" style="margin-bottom: 12px;">
+          <input id="qe-image-file" type="file" accept="image/*" style="font-size: 0.83rem;" />
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span id="qe-upload-status" style="font-size: 0.78rem; font-weight: 700; color: var(--uatf-muted);"></span>
+            <button type="button" id="qe-image-remove" class="btn btn-outline btn-sm hidden">Quitar</button>
+          </div>
+        </div>
+        <div id="qe-image-preview-wrap" class="question-image-wrap hidden" style="max-height: 150px; margin-bottom: 12px;">
+          <img id="qe-image-preview" src="" alt="Vista previa" style="max-height: 130px;" />
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <span class="uatf-label-upper">Opciones</span>
+          <button type="button" id="qe-add-option" class="btn btn-ghost-crimson btn-sm">+ Opción</button>
+        </div>
+        <div id="qe-options-list" style="margin-bottom: 8px;"></div>
+
+        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--uatf-muted); margin-bottom: 12px; cursor: pointer;">
+          <input type="checkbox" id="qe-no-correct" />
+          Encuesta de opinión (sin respuesta única)
+        </label>
+
+        <label class="uatf-label-upper" for="qe-explanation" style="display: block; margin-bottom: 5px;">Explicación al revelar (opcional)</label>
+        <textarea id="qe-explanation" class="textarea" style="min-height: 58px; margin-bottom: 14px;"></textarea>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-question-editor">Cancelar</button>
+          <button type="submit" id="qe-save-btn" class="btn btn-primary">Guardar Pregunta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Crear o Renombrar Sección -->
+  <div id="modal-section-editor" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 440px;">
+      <span class="uatf-pill" id="se-badge">SECCIÓN</span>
+      <h2 id="se-title" style="margin: 10px 0 12px; font-size: 1.22rem;">Sección</h2>
+      <form id="section-editor-form">
+        <label class="uatf-label-upper" for="se-name-input" style="display: block; margin-bottom: 6px;">Nombre</label>
+        <input id="se-name-input" class="input" type="text" maxlength="120" required style="margin-bottom: 14px;" />
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn btn-outline" data-close-modal="modal-section-editor">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Ajustes -->
+  <div id="modal-settings" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 500px;">
+      <span class="uatf-pill">EXPOSITOR</span>
+      <h2 style="margin: 10px 0 14px; font-size: 1.22rem;">Ajustes</h2>
+
+      <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" id="btn-open-qr-surprise" class="btn btn-primary" style="width: 100%;">
+          Datos del QR (<span id="surprise-count-label">0</span>)
+        </button>
+
+        <div>
+          <span class="uatf-label-upper" style="display: block; margin: 6px 0 6px;">URL personalizada QR</span>
+          <div style="display: flex; gap: 6px;">
+            <input id="custom-qr-url-input" class="input" type="url" placeholder="https://tu-usuario.github.io/tu-repo/join.html?src=qr" style="font-size: 0.8rem;" />
+            <button type="button" id="btn-save-qr-url" class="btn btn-outline btn-sm">Fijar</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="uatf-label-upper" style="display: block; margin: 6px 0 8px;">Limpiar datos</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button type="button" class="btn btn-outline btn-sm" data-reset-scope="votes">Votos</button>
+            <button type="button" class="btn btn-outline btn-sm" data-reset-scope="notes">Notas</button>
+            <button type="button" class="btn btn-outline btn-sm" data-reset-scope="telemetry">Datos QR</button>
+            <button type="button" class="btn btn-primary btn-sm" data-reset-scope="all">Todo</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="change-pin-form" style="padding-top: 14px; border-top: 1px solid var(--uatf-border);">
+        <label class="uatf-label-upper" for="new-pin-input" style="display: block; margin-bottom: 6px;">Cambiar PIN</label>
+        <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+          <input id="new-pin-input" class="input mono" type="password" minlength="4" maxlength="24" placeholder="Nuevo PIN (4-24 chars)" required />
+          <button type="submit" class="btn btn-outline btn-sm">Guardar</button>
+        </div>
+      </form>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+        <button type="button" id="btn-logout-modal" class="btn btn-ghost-crimson btn-sm">Cerrar sesión</button>
+        <button type="button" class="btn btn-primary" data-close-modal="modal-settings">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Datos Educativos del QR (Ampliado) -->
+  <div id="modal-qr-surprise" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 1080px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div>
+          <span class="uatf-pill">QUISHING &amp; BROWSER FINGERPRINTING (CAP. 2.3 Y 4.3)</span>
+          <h2 style="margin: 8px 0 0; font-size: 1.38rem; font-weight: 800;">
+            Huella técnica expuesta pasivamente al escanear el QR
+          </h2>
+        </div>
+        <button type="button" class="btn btn-primary" data-close-modal="modal-qr-surprise">Cerrar</button>
+      </div>
+
+      <div class="explanation-box" style="margin-top: 12px;">
+        <strong>Demostración educativa sin datos personales:</strong> No se solicitaron permisos, contraseñas ni ubicación GPS. Con solo abrir el QR, cada navegador entregó su sistema operativo, GPU/chip gráfico, firma Canvas única, red y hardware.
+      </div>
+
+      <div class="telemetry-kpis" id="telemetry-kpis"></div>
+      <div class="telemetry-grid" id="telemetry-charts-grid"></div>
+
+      <div class="telemetry-table-wrap">
+        <table class="telemetry-table">
+          <thead>
+            <tr>
+              <th>Huella / Canvas ID</th>
+              <th>SO / Navegador</th>
+              <th>GPU / Hardware</th>
+              <th>Pantalla</th>
+              <th>Batería y Red</th>
+              <th>Zona / Idioma</th>
+            </tr>
+          </thead>
+          <tbody id="telemetry-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/presenter.js"></script>
+</body>
+</html>

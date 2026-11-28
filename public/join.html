@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UATF • Participación en Vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/uatf-theme.css" />
+</head>
+<body>
+  <main class="mobile-shell">
+    <!-- Cabecera UATF con Info Académica Estilizada y Retráctil -->
+    <section class="uatf-card mobile-header">
+      <div class="mobile-header-top">
+        <div class="mobile-brand-row">
+          <img src="./assets/escudo-uatf.png" alt="Escudo UATF" />
+          <div>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--uatf-crimson); letter-spacing: 0.08em;">
+              UATF • AUDITORÍA DE SISTEMAS
+            </div>
+            <div style="font-size: 0.96rem; font-weight: 800; color: var(--uatf-text);">
+              INGENIERÍA SOCIAL
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-retract-info" class="mobile-retract-btn" aria-expanded="false">
+          ▼ Info UATF
+        </button>
+      </div>
+
+      <div id="mobile-info-collapsible" class="mobile-collapsible hidden">
+        <div class="uatf-identity-hero">
+          <img src="./assets/escudo-uatf.png" alt="Escudo UATF" />
+          <div>
+            <div style="font-size: 0.88rem; font-weight: 800; color: var(--uatf-text); line-height: 1.2;">
+              UNIVERSIDAD AUTÓNOMA "TOMÁS FRÍAS"
+            </div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--uatf-crimson); margin-top: 2px;">
+              FACULTAD DE VICERRECTORADO
+            </div>
+            <div style="font-size: 0.72rem; font-weight: 600; color: var(--uatf-muted);">
+              Carrera de Ingeniería de Sistemas
+            </div>
+          </div>
+        </div>
+
+        <div class="uatf-subcard" style="padding: 12px 14px;">
+          <div class="uatf-label-upper" style="margin-bottom: 8px;">Materia y Docente</div>
+          <div class="uatf-person-row">
+            <span class="uatf-avatar-initials">JL</span>
+            <div>
+              <div style="font-weight: 800; font-size: 0.88rem; color: var(--uatf-text);">Jesus Eduard Lopez Quentasi</div>
+              <div style="font-size: 0.76rem; color: var(--uatf-muted); font-weight: 600;">Auditoría de Sistemas • 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="uatf-subcard" style="padding: 12px 14px;">
+          <div class="uatf-label-upper" style="margin-bottom: 8px;">Integrantes</div>
+          <div class="uatf-members-grid">
+            <div class="uatf-member-chip"><span class="uatf-member-dot">GV</span><span>Gary Brayam Villca Machaca</span></div>
+            <div class="uatf-member-chip"><span class="uatf-member-dot">JB</span><span>Jheremy Norman Borja Soria</span></div>
+            <div class="uatf-member-chip"><span class="uatf-member-dot">PC</span><span>Pablo Benjamin Caballero Condori</span></div>
+            <div class="uatf-member-chip"><span class="uatf-member-dot">FM</span><span>Franz Diovani Mamani Menacho</span></div>
+            <div class="uatf-member-chip"><span class="uatf-member-dot">MT</span><span>Mishael Manrrique Taboada</span></div>
+            <div class="uatf-member-chip"><span class="uatf-member-dot">BC</span><span>Brayan Coaquira Cruz</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 10px; display: flex; justify-content: center;">
+        <span class="uatf-status-pill" id="conn-status-pill">
+          <span class="uatf-status-dot"></span>
+          <span id="conn-status-text">CONECTADO</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- Sincronizado con el proyector: solo muestra la dinámica activa -->
+    <section id="panel-vote" class="uatf-card section-card anim-pop" style="padding: 18px 16px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+        <span class="uatf-label-upper" id="vote-category">PREGUNTA</span>
+        <span class="uatf-pill" id="vote-counter-badge">0 votos</span>
+      </div>
+
+      <h2 id="vote-prompt" style="margin: 0 0 14px; font-size: 1.08rem; line-height: 1.35;">
+        Cargando...
+      </h2>
+
+      <div id="vote-image-wrap" class="mobile-question-image-wrap hidden">
+        <img id="vote-image" src="" alt="Imagen de la pregunta" />
+        <span class="image-zoom-hint">Ampliar</span>
+      </div>
+
+      <div id="vote-options-container"></div>
+
+      <div id="vote-status-banner" class="uatf-subcard hidden" style="margin-top: 12px; padding: 12px 14px; font-size: 0.88rem;"></div>
+      <div id="vote-explanation-box" class="explanation-box hidden"></div>
+    </section>
+
+    <!-- Escenario 2: Muro estilo WhatsApp (1 reacción por usuario, sin solo emojis) -->
+    <section id="panel-notes" class="uatf-card section-card hidden anim-pop" style="padding: 16px 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <span class="uatf-label-upper">CONVERSACIÓN EN VIVO</span>
+        <span class="uatf-pill" id="mobile-notes-count">0 mensajes</span>
+      </div>
+
+      <div id="wa-messages-list" class="wa-chat-canvas" style="min-height: 240px; max-height: 48vh;">
+        <div id="wa-empty-msg" style="text-align: center; color: var(--uatf-muted); font-size: 0.86rem; padding: 40px 12px;">
+          Envía el primer mensaje a la conversación
+        </div>
+      </div>
+
+      <form id="note-form" class="wa-composer-box">
+        <input
+          id="note-alias"
+          class="input"
+          type="text"
+          maxlength="40"
+          placeholder="Tu nombre o alias (opcional)"
+          style="margin-bottom: 8px; padding: 8px 11px; font-size: 0.85rem;"
+        />
+
+        <div class="wa-emoji-strip" id="wa-emoji-strip" aria-label="Emojis rápidos">
+          <button type="button" class="wa-emoji-insert" data-emoji="😀">😀</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="😂">😂</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="😮">😮</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="🤔">🤔</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="👀">👀</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="🔥">🔥</button>
+          <button type="button" class="wa-emoji-insert" data-emoji="🔒">🔒</button>
+        </div>
+
+        <div class="wa-send-row">
+          <textarea
+            id="note-message"
+            class="textarea"
+            maxlength="280"
+            required
+            placeholder="Escribe un mensaje (palabras y emojis opcionales)..."
+            style="min-height: 46px; max-height: 110px; padding: 10px 12px; border-radius: 20px;"
+          ></textarea>
+          <button type="submit" id="note-submit-btn" class="wa-send-circle" title="Enviar">
+            ➤
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Zoom Imagen en Celular -->
+  <div id="modal-mobile-image" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 96vw; padding: 14px; text-align: center;">
+      <img id="mobile-zoom-img" src="" alt="Vista ampliada" style="max-width: 100%; max-height: 78vh; border-radius: 12px; object-fit: contain;" />
+      <div style="margin-top: 12px;">
+        <button type="button" id="btn-close-mobile-img" class="btn btn-primary btn-sm">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="./config.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/telemetry.js"></script>
+  <script src="./js/participant.js"></script>
+</body>
+</html>
